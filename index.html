@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Stúdio LC — Fotografia & Vídeo Profissional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --black: #080808;
+    --off-black: #0f0f0f;
+    --card: #111111;
+    --border: rgba(255,255,255,0.07);
+    --border-light: rgba(255,255,255,0.15);
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --white: #f5f0ea;
+    --muted: rgba(245,240,234,0.5);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Archivo', sans-serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--black); color: var(--white); font-family: var(--font-body); font-weight: 300; overflow-x: hidden; }
+
+  /* Cursor só no desktop */
+  .cursor, .cursor-ring { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: none; }
+    .cursor { display: block; position: fixed; top: 0; left: 0; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+    .cursor-ring { display: block; position: fixed; top: 0; left: 0; width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), width 0.3s, height 0.3s, border-color 0.3s; }
+    .cursor-ring.expand { width: 56px; height: 56px; border-color: var(--gold); }
+  }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: calc(1.4rem + var(--safe-top)) 1.2rem 1.4rem; transition: background 0.4s, padding 0.4s; }
+  nav.scrolled { background: rgba(8,8,8,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; letter-spacing: 0.15em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+
+  /* Hamburger */
+  .nav-hamburger { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--white); transition: transform 0.3s, opacity 0.3s; }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Nav links (desktop) */
+  .nav-links { display: none; }
+
+  /* Drawer mobile */
+  .nav-drawer { display: none; position: fixed; inset: 0; background: rgba(8,8,8,0.99); z-index: 490; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+  .nav-drawer.open { display: flex; }
+  .nav-drawer a { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; letter-spacing: 0.08em; color: var(--white); text-decoration: none; min-height: 52px; display: flex; align-items: center; }
+  .nav-drawer a.cta { color: var(--gold); font-size: 1.4rem; letter-spacing: 0.15em; }
+
+  /* HERO */
+  #home { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0a0805 0%, #1a1208 40%, #080808 100%); }
+  .hero-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 1.5rem calc(4rem + var(--safe-bottom)); width: 100%; }
+  .hero-eyebrow { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(3rem, 14vw, 7.5rem); font-weight: 300; line-height: 1.0; color: var(--white); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp 0.9s 0.5s forwards; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 0.92rem; font-weight: 300; line-height: 1.8; color: var(--muted); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s 0.7s forwards; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s 0.9s forwards; }
+
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gold); color: var(--black); font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.95rem 1.8rem; min-height: 48px; border-radius: 2px; transition: background 0.3s; -webkit-tap-highlight-color: transparent; }
+  .btn-primary:active { background: var(--gold-light); transform: scale(0.97); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--white); font-family: var(--font-body); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.95rem 0; min-height: 48px; border-bottom: 1px solid var(--border-light); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTIONS */
+  section { padding: 4.5rem 1.5rem; }
+  .section-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 300; line-height: 1.15; margin-bottom: 0.8rem; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* SERVIÇOS */
+  #servicos { background: var(--off-black); }
+  .servicos-desc { font-size: 0.88rem; line-height: 1.85; color: var(--muted); margin-top: 0.8rem; margin-bottom: 2rem; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .card { background: var(--card); padding: 1.8rem 1.3rem; position: relative; overflow: hidden; min-height: 170px; }
+  .card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .card:active { background: #181818; }
+  .card:active::before { transform: scaleX(1); }
+  .card-number { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; color: rgba(201,168,76,0.15); margin-bottom: 0.8rem; line-height: 1; }
+  .card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.8rem; line-height: 1.8; color: var(--muted); margin-bottom: 0.8rem; }
+  .preco { font-size: 0.63rem !important; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold) !important; margin-bottom: 0 !important; }
+
+  /* GALERIA */
+  #galeria { background: var(--black); padding: 4.5rem 0; }
+  .galeria-header { padding: 0 1.5rem 2rem; }
+  .galeria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .galeria-item { position: relative; overflow: hidden; aspect-ratio: 1/1; }
+  .galeria-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+  .galeria-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); }
+  .galeria-item:active img { transform: scale(1.04); }
+  .galeria-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 50%); pointer-events: none; }
+  .overlay-text { position: absolute; bottom: 0.7rem; left: 0.7rem; z-index: 2; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.7); pointer-events: none; }
+  .galeria-video { grid-column: span 2; position: relative; overflow: hidden; aspect-ratio: 16/9; }
+  .galeria-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .galeria-video::before { content: 'VAQUEJADA — CINEMATOGRÁFICO'; position: absolute; bottom: 0.8rem; left: 0.8rem; z-index: 2; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold); }
+  .galeria-video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.4), transparent 40%); pointer-events: none; }
+
+  /* MODAL */
+  #modal { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.97); align-items: center; justify-content: center; padding: 1rem; }
+  #modal.open { display: flex; }
+  #modal img { max-width: 100%; max-height: 85svh; object-fit: contain; animation: modalIn 0.3s cubic-bezier(0.23,1,0.32,1); }
+  .modal-close { position: fixed; top: calc(1rem + var(--safe-top)); right: 1rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); z-index: 901; min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0.5rem; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+  /* CONTATO */
+  .contato-strip { background: var(--gold); padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .contato-strip h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 300; color: var(--black); line-height: 1.2; }
+  .contato-strip h2 em { font-style: italic; }
+  .btn-dark { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--black); color: var(--gold); font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 1rem 2rem; min-height: 48px; border-radius: 2px; white-space: nowrap; }
+  .btn-dark:active { background: #222; }
+
+  /* FOOTER */
+  footer { background: var(--off-black); border-top: 1px solid var(--border); padding: 2.5rem 1.5rem calc(2.5rem + var(--safe-bottom)); display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+  .footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; letter-spacing: 0.12em; }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 1.2rem; list-style: none; justify-content: center; }
+  .footer-links a { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+  .footer-copy { font-size: 0.7rem; color: rgba(245,240,234,0.2); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* DESKTOP */
+  @media (min-width: 768px) {
+    nav { padding: calc(1.8rem + var(--safe-top)) 4rem 1.8rem; }
+    nav.scrolled { padding: calc(1.2rem + var(--safe-top)) 4rem 1.2rem; }
+    .nav-hamburger { display: none; }
+    .nav-drawer { display: none !important; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; position: relative; padding: 0.5rem 0; display: flex; align-items: center; min-height: 44px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.3s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta { border: 1px solid var(--border-light) !important; padding: 0.5rem 1.4rem !important; border-radius: 2px; transition: background 0.3s, border-color 0.3s !important; }
+    .nav-cta:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--black) !important; }
+    .nav-cta::after { display: none !important; }
+    section { padding: 7rem 4rem; }
+    #galeria { padding: 7rem 0; }
+    .galeria-header { padding: 0 4rem 3rem; }
+    .hero-content { padding: 0 4rem calc(7rem + var(--safe-bottom)); max-width: 900px; }
+    .hero-sub { max-width: 440px; }
+    .servicos-desc { margin-bottom: 0; }
+    .servicos-header-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+    .cards { grid-template-columns: repeat(4, 1fr); }
+    .galeria-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .galeria-item { aspect-ratio: 4/3; }
+    .galeria-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+    .galeria-video { grid-column: span 3; aspect-ratio: 21/9; }
+    .contato-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 4rem; }
+    footer { flex-direction: row; justify-content: space-between; text-align: left; padding: 3rem 4rem; }
+    .footer-links { flex-wrap: nowrap; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Stúdio <span>LC</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="portifolio.html">Equipamentos</a></li>
+    <li><a href="https://www.instagram.com/leo__producoes0?igsh=MXNtZzFmeW9jajZ6aw==" target="_blank">Instagram</a></li>
+    <li><a href="https://wa.me/94991382933" class="nav-cta">Contato</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- DRAWER MOBILE -->
+<div class="nav-drawer" id="drawer">
+  <a href="#home" onclick="fecharDrawer()">Início</a>
+  <a href="#servicos" onclick="fecharDrawer()">Serviços</a>
+  <a href="#galeria" onclick="fecharDrawer()">Galeria</a>
+  <a href="portifolio.html" onclick="fecharDrawer()">Equipamentos</a>
+  <a href="https://www.instagram.com/leo__producoes0?igsh=MXNtZzFmeW9jajZ6aw==" target="_blank">Instagram</a>
+  <a href="https://wa.me/94991382933" class="cta" onclick="fecharDrawer()">WhatsApp →</a>
+</div>
+
+<!-- HERO -->
+<header id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Stúdio LC — Pará, Brasil</p>
+    <h1 class="hero-title">Fotografia<br><em>& Vídeo</em><br>Profissional</h1>
+    <p class="hero-sub">Transformando momentos em memórias eternas. Vaquejada, esporte, eventos e casamentos com olhar cinematográfico.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/94991382933" class="btn-primary">Agendar sessão →</a>
+      <a href="#galeria" class="btn-ghost">Ver galeria</a>
+    </div>
+  </div>
+</header>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="servicos-header-wrap">
+    <div>
+      <p class="section-label reveal">Especialidades</p>
+      <h2 class="section-title reveal reveal-delay-1">O que posso<br><em>fazer por você</em></h2>
+      <p class="servicos-desc reveal reveal-delay-2">Cada projeto é único. Trabalho com dedicação total para capturar a essência de cada momento — da adrenalina da vaquejada à emoção de um casamento.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card reveal reveal-delay-1">
+      <div class="card-number">01</div>
+      <h3>Vaquejada</h3>
+      <p>Vídeo cinematográfico com edição profissional.</p>
+      <p class="preco">Sob consulta</p>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <div class="card-number">02</div>
+      <h3>Eventos</h3>
+      <p>Aniversários, formaturas e festas.</p>
+      <p class="preco">Sob consulta</p>
+    </div>
+    <div class="card reveal reveal-delay-3">
+      <div class="card-number">03</div>
+      <h3>Esporte</h3>
+      <p>Fotografia de alto impacto.</p>
+      <p class="preco">Sob consulta</p>
+    </div>
+    <div class="card reveal reveal-delay-4">
+      <div class="card-number">04</div>
+      <h3>Casamentos</h3>
+      <p>Cobertura completa do evento.</p>
+      <p class="preco">Sob consulta</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="galeria-header">
+    <p class="section-label reveal">Portfólio</p>
+    <h2 class="section-title reveal reveal-delay-1">Trabalhos <em>recentes</em></h2>
+  </div>
+  <div class="galeria-grid">
+    <div class="galeria-item reveal">
+      <img src="imagens/tiago futebol.webp" alt="Futebol" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Esporte</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-1">
+      <img src="imagens/uanderson futebol.webp" alt="Futebol" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Futebol</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-2">
+      <img src="imagens/vaquejada.webp" alt="Vaquejada" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Vaquejada</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-1">
+      <img src="imagens/cavalo.webp" alt="Cavalo" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Equestre</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-2">
+      <img src="imagens/cavalo2.webp" alt="Cavalo" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Equestre</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-3">
+      <img src="imagens/futebol 6.jpg" alt="Futebol" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Esporte</span>
+    </div>
+    <div class="galeria-item reveal reveal-delay-3">
+      <img src="imagens/futebol 5.jpg" alt="Futebol" onclick="abrir(this)" loading="lazy">
+      <span class="overlay-text">Esporte</span>
+    </div>
+    <div class="galeria-video reveal">
+      <video autoplay muted loop playsinline webkit-playsinline>
+        <source src="imagens/video-vaquejada_MefZKGfc.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<div class="contato-strip reveal">
+  <h2>Pronto para<br><em>eternizar seu momento?</em></h2>
+  <a href="https://wa.me/94991382933" class="btn-dark">Falar pelo WhatsApp →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Stúdio <span>LC</span></div>
+  <ul class="footer-links">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="portifolio.html">Equipamentos</a></li>
+    <li><a href="https://www.instagram.com/leo__producoes0" target="_blank">Instagram</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Stúdio LC</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" onclick="fechar()">
+  <img id="imgGrande" alt="">
+  <span class="modal-close">✕ fechar</span>
+</div>
+
+<script>
+  // Cursor apenas desktop
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function loop(){
+      cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;
+      rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12;
+      ring.style.transform=`translate(${rx}px,${ry}px)`;
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,.galeria-item,.card').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('expand'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('expand'));
+    });
+  }
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{
+    navbar.classList.toggle('scrolled',window.scrollY>50);
+  },{passive:true});
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('drawer');
+  hamburger.addEventListener('click',()=>{
+    const open = drawer.classList.toggle('open');
+    hamburger.classList.toggle('open',open);
+    document.body.style.overflow = open?'hidden':'';
+  });
+  function fecharDrawer(){
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow='';
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Modal
+  function abrir(img){
+    document.getElementById('imgGrande').src=img.src;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function fechar(){
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
+</script>
+</body>
+</html>

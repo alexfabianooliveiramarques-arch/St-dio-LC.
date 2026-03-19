@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Equipamentos — Stúdio LC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --black: #080808; --off-black: #0f0f0f; --card: #111111;
+    --border: rgba(255,255,255,0.07); --border-light: rgba(255,255,255,0.15);
+    --gold: #c9a84c; --gold-light: #e8c87a;
+    --white: #f5f0ea; --muted: rgba(245,240,234,0.5);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Archivo', sans-serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--black); color: var(--white); font-family: var(--font-body); font-weight: 300; overflow-x: hidden; }
+
+  .cursor, .cursor-ring { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: none; }
+    .cursor { display: block; position: fixed; top: 0; left: 0; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+    .cursor-ring { display: block; position: fixed; top: 0; left: 0; width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), width 0.3s, height 0.3s; }
+    .cursor-ring.expand { width: 56px; height: 56px; border-color: var(--gold); }
+  }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: calc(1.4rem + var(--safe-top)) 1.2rem 1.4rem; background: rgba(8,8,8,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; letter-spacing: 0.15em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; min-height: 44px; transition: color 0.3s; }
+  .nav-back:hover, .nav-back:active { color: var(--gold); }
+
+  /* PAGE HEADER */
+  .page-header { padding: calc(8rem + var(--safe-top)) 1.5rem 3.5rem; background: linear-gradient(180deg, rgba(201,168,76,0.05) 0%, transparent 100%); border-bottom: 1px solid var(--border); }
+  .page-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .page-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  .page-title { font-family: var(--font-display); font-size: clamp(2.8rem, 13vw, 5.5rem); font-weight: 300; line-height: 1.05; }
+  .page-title em { font-style: italic; color: var(--gold-light); }
+
+  /* SECTIONS */
+  section { padding: 4rem 1.5rem; }
+  .section-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 300; line-height: 1.2; margin-bottom: 2rem; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* GALERIA EQUIPAMENTOS */
+  .equip-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 0; }
+  .equip-item { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--card); }
+  .equip-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); filter: brightness(0.85); }
+  .equip-item:active img { transform: scale(1.04); filter: brightness(1); }
+  @media (hover: hover) { .equip-item:hover img { transform: scale(1.06); filter: brightness(1); } }
+  .equip-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 50%); pointer-events: none; }
+  .equip-label { position: absolute; bottom: 0.7rem; left: 0.7rem; right: 0.7rem; z-index: 2; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); pointer-events: none; }
+
+  /* LISTA EQUIPAMENTOS */
+  #equipamentos { background: var(--off-black); }
+  .equip-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--border); }
+  .equip-card { background: var(--card); padding: 2rem 1.5rem; position: relative; overflow: hidden; }
+  .equip-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s; }
+  .equip-card:active { background: #181818; }
+  .equip-card:active::before { transform: scaleY(1); }
+  @media (hover: hover) { .equip-card:hover { background: #181818; } .equip-card:hover::before { transform: scaleY(1); } }
+  .equip-icon { font-size: 1.4rem; margin-bottom: 1rem; display: block; }
+  .equip-card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .equip-card p { font-size: 0.82rem; line-height: 1.8; color: var(--muted); }
+
+  /* ESPECIALIDADES */
+  #especialidades { background: var(--black); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  .skill { background: var(--card); padding: 1.2rem 1.3rem; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.7rem; min-height: 52px; }
+  .skill::before { content: ''; display: block; flex-shrink: 0; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0.5; }
+  .skill:active { background: #181818; color: var(--white); }
+
+  /* CONTATO */
+  .contato-strip { background: var(--gold); padding: 3rem 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .contato-strip h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight: 300; color: var(--black); line-height: 1.2; }
+  .contato-strip h2 em { font-style: italic; }
+  .btn-dark { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--black); color: var(--gold); font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 1rem 2rem; min-height: 48px; border-radius: 2px; white-space: nowrap; }
+  .btn-dark:active { background: #222; }
+
+  /* FOOTER */
+  footer { background: var(--off-black); border-top: 1px solid var(--border); padding: 2.5rem 1.5rem calc(2.5rem + var(--safe-bottom)); display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+  .footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 300; letter-spacing: 0.12em; }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 0.7rem; color: rgba(245,240,234,0.2); }
+
+  /* MODAL */
+  #modal { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.97); align-items: center; justify-content: center; padding: 1rem; }
+  #modal.open { display: flex; }
+  #modal img { max-width: 100%; max-height: 85svh; object-fit: contain; animation: modalIn 0.3s cubic-bezier(0.23,1,0.32,1); }
+  .modal-close { position: fixed; top: calc(1rem + var(--safe-top)); right: 1rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); z-index: 901; min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0.5rem; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+
+  /* DESKTOP */
+  @media (min-width: 768px) {
+    nav { padding: calc(1.8rem + var(--safe-top)) 4rem 1.8rem; }
+    .page-header { padding: calc(10rem + var(--safe-top)) 4rem 5rem; }
+    section { padding: 5rem 4rem; }
+    .equip-gallery { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 0; }
+    .equip-grid { grid-template-columns: repeat(3, 1fr); }
+    .skills-grid { grid-template-columns: repeat(4, 1fr); }
+    .contato-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 4rem; }
+    footer { flex-direction: row; justify-content: space-between; text-align: left; padding: 3rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Stúdio <span>LC</span></a>
+  <a href="index.html" class="nav-back">← Início</a>
+</nav>
+
+<div class="page-header">
+  <p class="page-label">Arsenal profissional</p>
+  <h1 class="page-title">Meus<br><em>Equipamentos</em></h1>
+</div>
+
+<!-- GALERIA -->
+<section style="padding-left:0;padding-right:0;padding-top:0;">
+  <div style="padding:3rem 1.5rem 1.5rem;">
+    <p class="section-label reveal">Galeria</p>
+    <h2 class="section-title reveal reveal-delay-1">O kit que dá <em>vida</em> às imagens</h2>
+  </div>
+  <div class="equip-gallery">
+    <div class="equip-item reveal">
+      <img src="imagens/camera Sony.jpeg" alt="Câmera Sony FX30" onclick="abrir(this)" loading="lazy">
+      <span class="equip-label">Câmera Sony FX30</span>
+    </div>
+    <div class="equip-item reveal reveal-delay-1">
+      <img src="imagens/lente 50mm.jpeg" alt="Lente 50mm" onclick="abrir(this)" loading="lazy">
+      <span class="equip-label">Lente 50mm</span>
+    </div>
+    <div class="equip-item reveal reveal-delay-1">
+      <img src="imagens/lente 23 mm.webp" alt="Lente 23mm" onclick="abrir(this)" loading="lazy">
+      <span class="equip-label">Lente 23mm</span>
+    </div>
+    <div class="equip-item reveal reveal-delay-2">
+      <img src="imagens/lente 70-200 mm Sony.png" alt="Lente 70-200mm" onclick="abrir(this)" loading="lazy">
+      <span class="equip-label">Lente 70–200mm</span>
+    </div>
+    <div class="equip-item reveal reveal-delay-2">
+      <img src="imagens/macBook.jpg" alt="MacBook Pro" onclick="abrir(this)" loading="lazy">
+      <span class="equip-label">MacBook Pro M2</span>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIÇÃO -->
+<section id="equipamentos">
+  <p class="section-label reveal">Especificações</p>
+  <h2 class="section-title reveal reveal-delay-1">Tecnologia de <em>ponta</em></h2>
+  <div class="equip-grid">
+    <div class="equip-card reveal">
+      <span class="equip-icon">📷</span>
+      <h3>Sony FX30</h3>
+      <p>Câmera cinema compacta com sensor APS-C de 26MP, gravação em 4K Super 35mm e estabilização avançada. Ideal para vídeo cinematográfico e ação.</p>
+    </div>
+    <div class="equip-card reveal reveal-delay-1">
+      <span class="equip-icon">🔭</span>
+      <h3>Lentes Premium</h3>
+      <p>Trio completo: 23mm grande angular, 50mm para retratos e 70–200mm Sony para esporte e vaquejada com compressão impressionante.</p>
+    </div>
+    <div class="equip-card reveal reveal-delay-2">
+      <span class="equip-icon">💡</span>
+      <h3>Kit de Iluminação</h3>
+      <p>Kit completo de iluminação profissional para estúdio e externas, garantindo qualidade de luz em qualquer ambiente.</p>
+    </div>
+    <div class="equip-card reveal">
+      <span class="equip-icon">💻</span>
+      <h3>MacBook Pro M2</h3>
+      <p>Pós-produção profissional com chip M2. Edição 4K, grading de cor e retoque com fluidez e precisão.</p>
+    </div>
+    <div class="equip-card reveal reveal-delay-1">
+      <span class="equip-icon">🎬</span>
+      <h3>Produção Cinematográfica</h3>
+      <p>Hardware e software de ponta para entregar imagens com estética de cinema — movimento, cor e narrativa visual únicos.</p>
+    </div>
+    <div class="equip-card reveal reveal-delay-2">
+      <span class="equip-icon">✦</span>
+      <h3>Workflow Profissional</h3>
+      <p>Da captura à entrega: organização, backup, edição e exportação em alta resolução. Cada projeto tratado com cuidado total.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <p class="section-label reveal">Skills</p>
+  <h2 class="section-title reveal reveal-delay-1">Minhas <em>especialidades</em></h2>
+  <div class="skills-grid reveal reveal-delay-1">
+    <div class="skill">Casamentos</div>
+    <div class="skill">Ensaios Fotográficos</div>
+    <div class="skill">Cobertura de Eventos</div>
+    <div class="skill">Vaquejada Cinematográfica</div>
+    <div class="skill">Fotografia Esportiva</div>
+    <div class="skill">Edição Profissional</div>
+    <div class="skill">Direção de Poses</div>
+    <div class="skill">Grading de Cor</div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<div class="contato-strip reveal">
+  <h2>Vamos criar algo<br><em>incrível juntos?</em></h2>
+  <a href="https://wa.me/94991382933" class="btn-dark">Falar pelo WhatsApp →</a>
+</div>
+
+<footer>
+  <div class="footer-logo">Stúdio <span>LC</span></div>
+  <p class="footer-copy">© 2025 Stúdio LC</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" onclick="fechar()">
+  <img id="imgGrande" alt="">
+  <span class="modal-close">✕ fechar</span>
+</div>
+
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function loop(){
+      cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;
+      rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12;
+      ring.style.transform=`translate(${rx}px,${ry}px)`;
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,.equip-item,.equip-card,.skill').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('expand'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('expand'));
+    });
+  }
+
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  function abrir(img){
+    document.getElementById('imgGrande').src=img.src;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function fechar(){
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
+</script>
+</body>
+</html>
